@@ -49,7 +49,7 @@ def header():
 <div class="logo-sub">Free Tools <i>•</i> Tech Tricks</div></div>
 <div class="head-actions">
 <button class="icon-btn" id="bellBtn" aria-label="Notifications"><img src="{ILL}/icon-bell.svg" alt=""><span class="dot">3</span></button>
-<a class="icon-btn profile" href="/#saved" aria-label="Saved tricks"><img src="{ILL}/icon-profile.svg" alt=""></a>
+<a class="icon-btn profile" href="/#profile" aria-label="Your profile"><img src="{ILL}/icon-profile.svg" alt=""></a>
 </div></div>
 <div class="masthead inner head-inner">
 <a href="/#home" class="logo-lock" aria-label="TechUnlock home"><img src="{ILL}/logo-padlock.svg" alt=""></a>
@@ -61,14 +61,14 @@ def header():
 
 def nav(active):
     items=[("home","icon-home","Home","/#home"),("categories","icon-grid","Categories","/#categories"),
-           ("saved","icon-bookmark","Saved","/#saved"),("search","icon-search","Search","/#search")]
+           ("saved","icon-bookmark","Saved","/#saved"),("search","icon-search","Search","/#search"),("profile","icon-profile","Profile","/#profile")]
     a="".join(f'<a href="{u}" data-nav="{k}" class="{"active" if k==active else ""}"><span class="ic"><img src="{ILL}/{i}.svg" alt=""></span>{t}</a>' for k,i,t,u in items)
     return f'<nav class="bottom-nav">{a}</nav>'
 
 FOOTER='''<footer><div class="wrap">
 <p><b>TechUnlock</b> — সব free resource আর tech trick, এক জায়গায়। প্রতিটা resource যাচাই করে দেওয়া; কোনোটা paid হয়ে গেলে জানাবেন, update করে দেব।</p>
 <p style="margin-top:8px">© 2026 TechUnlock • Made in Bangladesh</p></div></footer>'''
-SCRIPTS='<script src="/js/data.js"></script><script src="/js/app.js"></script></body></html>'
+SCRIPTS='<script src="/js/data.js"></script><script src="/js/config.js"></script><script src="/js/app.js"></script><script src="/js/community.js"></script></body></html>'
 
 def searchbar(input_id, placeholder, btn_id, btn_class=""):
     return (f'<div class="searchbar"><label class="searchbox"><img src="{ILL}/icon-search.svg" alt="">'
@@ -97,10 +97,13 @@ index += header() + f'''<main class="wrap">
 <div class="feat-foot"><span class="tools-ic"><span>✦</span><span>N</span><span>▣</span></span><span>{len(posts)}+ Tools</span><span class="sep"></span><span>Updated Daily</span></div>
 </div>
 <div class="sec-head"><h2>Trending Now <span class="u-orange">ট্রেন্ডিং</span></h2><a class="see-all" href="#categories">See All →</a></div>
-<div class="grid" id="homeGrid"></div>
+<div class="hscroll" id="homeGrid"></div>
 <div class="alert-banner"><span class="ab-ic"><img src="{ILL}/icon-bell.svg" alt=""></span>
 <div><b>Daily Free Tool Alert পেতে চাও?</b><span>নতুন টুলস সবার আগে পাও — একদম ফ্রি!</span></div>
 <a class="join" href="#categories">Join Free</a></div>
+<div class="submit-cta"><div><b>✍️ নিজের trick share করুন!</b><span>Post approve হলে +50 points — পরে payment-ও পেতে পারেন।</span></div><a href="#submit">Post করুন</a></div>
+<div class="sec-head"><h2>Community <span class="u-orange">ইউজার পোস্ট</span></h2><a class="see-all" href="#submit">আপনিও লিখুন →</a></div>
+<div class="grid" id="communityGrid"></div>
 <div class="sec-head"><h2>Latest <span class="u-orange">নতুন পোস্ট</span></h2></div>
 <div class="grid" id="latestGrid"></div>
 </section>
@@ -114,7 +117,7 @@ index += header() + f'''<main class="wrap">
 {searchbar("catSearch","Search tools, tricks...","filterBtn2","orange")}
 <div class="cat-grid" id="catGrid"></div>
 <div class="sec-head"><h2><img class="flame" src="{ILL}/icon-flame.svg" alt=""><span class="u-orange">Trending</span></h2><a class="see-all" href="#search">See All →</a></div>
-<div class="trend" id="trendList"></div>
+<div class="trend hscroll" id="trendList"></div>
 <div class="sec-head"><h2 id="catPostsTitle"><span class="u-orange">All</span> Posts</h2></div>
 <div class="grid" id="catGrid2"></div>
 </section>
@@ -139,6 +142,11 @@ index += header() + f'''<main class="wrap">
 <div class="pills" id="searchPills"></div>
 <div class="grid" id="searchGrid"></div>
 </section>
+
+<section class="view" id="view-profile"></section>
+<section class="view" id="view-submit"></section>
+<section class="view" id="view-admin"></section>
+<section class="view" id="view-upost"></section>
 </main>''' + FOOTER + nav("home") + SCRIPTS
 open(f"{ROOT}/index.html","w").write(index)
 
@@ -187,6 +195,7 @@ for p in posts:
 <p>Resource-টি official site থেকেই ব্যবহার করুন, third-party download site এড়িয়ে চলুন।</p></article>
 <button class="save-big" data-save="{p['slug']}"><img src="{ILL}/icon-bookmark.svg" alt=""> Save This Trick <span class="arr">→</span></button>
 <a class="btn orange official-btn" href="{p['linkUrl']}" target="_blank" rel="noopener">{html.escape(p['linkLabel'])} <span class="arr">→</span></a>
+<div class="tu-engage" data-engage="post:{p['slug']}"></div>
 <div class="sec-head"><h2><span class="u-orange">Related</span> posts</h2><a class="see-all" href="/#categories">See all →</a></div>
 <div class="related-grid">{rel}</div></main>'''+FOOTER+nav("home")+SCRIPTS
     d=f"{ROOT}/post/{p['slug']}"; os.makedirs(d,exist_ok=True)
@@ -209,9 +218,9 @@ ill_files=[]
 ill_dir=f"{ROOT}/assets/illustrations"
 if os.path.isdir(ill_dir):
     ill_files=[f"/assets/illustrations/{f}" for f in sorted(os.listdir(ill_dir)) if f.endswith(".svg")]
-precache=["/","/index.html","/css/style.css","/js/data.js","/js/app.js","/manifest.webmanifest",
+precache=["/","/index.html","/css/style.css","/js/data.js","/js/app.js","/js/config.js","/js/community.js","/manifest.webmanifest",
           "/assets/icon-192.png","/assets/icon-512.png"]+ill_files+[f"/post/{p['slug']}/" for p in posts]
-sw=f'''const CACHE="techunlock-v3-green";
+sw=f'''const CACHE="techunlock-v4-community";
 const ASSETS={json.dumps(precache)};
 self.addEventListener("install",e=>{{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))}});
 self.addEventListener("activate",e=>{{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))}});
@@ -244,6 +253,11 @@ Pages: Home / Categories / Saved / Search / Article — mobile-first.
 1. `tools/posts.py`-তে POSTS list-এ নতুন entry যোগ করুন
 2. `python3 tools/build.py` চালান
 3. Deploy করুন (Vercel)
+
+## Community (profile / points)
+- Supabase tables `techunlock_*` (schema: `tools/community.sql`), RLS public read / own write
+- Points: post approved +50, like received +2, comment +1 (ledger: `techunlock_points_ledger`, payout-ready)
+- Admin review: `#admin` (profile.is_admin=true হলে)
 
 © 2026 TechUnlock
 """)

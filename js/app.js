@@ -97,7 +97,7 @@ function renderCategories(){
  });
  var t=document.getElementById("trendList");
  if(t)t.innerHTML=POSTS.slice(0,4).map(function(p,i){
-  return '<a href="/post/'+p.slug+'/"><span class="n">'+(i+1)+'</span>'
+  return '<a class="trend-card" href="/post/'+p.slug+'/"><span class="n">'+(i+1)+'</span>'
   +'<span class="tthumb"><img src="'+thumb(p)+'" alt="" loading="lazy"></span>'
   +'<span class="tt"><b>'+esc(p.title)+'</b><span class="tm">'
   +'<span class="badge" style="background:'+catColor[p.cat]+'1f;color:'+catColor[p.cat]+'">'+esc(p.cat)+'</span>'
@@ -124,6 +124,7 @@ function renderSearch(){
 var VIEWS=["home","categories","saved","search"];
 function route(){
  var h=(location.hash||"#home").replace("#","").split("?")[0];
+ if(["profile","submit","admin","upost"].indexOf(h.split("/")[0])>=0)return; /* community.js handles */
  if(VIEWS.indexOf(h)<0)h="home";
  if(!document.getElementById("view-"+h))return;
  document.body.setAttribute("data-view",h);

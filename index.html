@@ -21,7 +21,7 @@
 <div class="logo-sub">Free Tools <i>•</i> Tech Tricks</div></div>
 <div class="head-actions">
 <button class="icon-btn" id="bellBtn" aria-label="Notifications"><img src="/assets/illustrations/icon-bell.svg" alt=""><span class="dot">3</span></button>
-<a class="icon-btn profile" href="/#saved" aria-label="Saved tricks"><img src="/assets/illustrations/icon-profile.svg" alt=""></a>
+<a class="icon-btn profile" href="/#profile" aria-label="Your profile"><img src="/assets/illustrations/icon-profile.svg" alt=""></a>
 </div></div>
 <div class="masthead inner head-inner">
 <a href="/#home" class="logo-lock" aria-label="TechUnlock home"><img src="/assets/illustrations/logo-padlock.svg" alt=""></a>
@@ -46,10 +46,13 @@
 <div class="feat-foot"><span class="tools-ic"><span>✦</span><span>N</span><span>▣</span></span><span>25+ Tools</span><span class="sep"></span><span>Updated Daily</span></div>
 </div>
 <div class="sec-head"><h2>Trending Now <span class="u-orange">ট্রেন্ডিং</span></h2><a class="see-all" href="#categories">See All →</a></div>
-<div class="grid" id="homeGrid"></div>
+<div class="hscroll" id="homeGrid"></div>
 <div class="alert-banner"><span class="ab-ic"><img src="/assets/illustrations/icon-bell.svg" alt=""></span>
 <div><b>Daily Free Tool Alert পেতে চাও?</b><span>নতুন টুলস সবার আগে পাও — একদম ফ্রি!</span></div>
 <a class="join" href="#categories">Join Free</a></div>
+<div class="submit-cta"><div><b>✍️ নিজের trick share করুন!</b><span>Post approve হলে +50 points — পরে payment-ও পেতে পারেন।</span></div><a href="#submit">Post করুন</a></div>
+<div class="sec-head"><h2>Community <span class="u-orange">ইউজার পোস্ট</span></h2><a class="see-all" href="#submit">আপনিও লিখুন →</a></div>
+<div class="grid" id="communityGrid"></div>
 <div class="sec-head"><h2>Latest <span class="u-orange">নতুন পোস্ট</span></h2></div>
 <div class="grid" id="latestGrid"></div>
 </section>
@@ -63,7 +66,7 @@
 <div class="searchbar"><label class="searchbox"><img src="/assets/illustrations/icon-search.svg" alt=""><input id="catSearch" type="search" placeholder="Search tools, tricks..." aria-label="Search"></label><button class="filter-btn orange" id="filterBtn2" aria-label="Filter categories"><img src="/assets/illustrations/icon-filter.svg" alt=""></button></div>
 <div class="cat-grid" id="catGrid"></div>
 <div class="sec-head"><h2><img class="flame" src="/assets/illustrations/icon-flame.svg" alt=""><span class="u-orange">Trending</span></h2><a class="see-all" href="#search">See All →</a></div>
-<div class="trend" id="trendList"></div>
+<div class="trend hscroll" id="trendList"></div>
 <div class="sec-head"><h2 id="catPostsTitle"><span class="u-orange">All</span> Posts</h2></div>
 <div class="grid" id="catGrid2"></div>
 </section>
@@ -88,6 +91,11 @@
 <div class="pills" id="searchPills"></div>
 <div class="grid" id="searchGrid"></div>
 </section>
+
+<section class="view" id="view-profile"></section>
+<section class="view" id="view-submit"></section>
+<section class="view" id="view-admin"></section>
+<section class="view" id="view-upost"></section>
 </main><footer><div class="wrap">
 <p><b>TechUnlock</b> — সব free resource আর tech trick, এক জায়গায়। প্রতিটা resource যাচাই করে দেওয়া; কোনোটা paid হয়ে গেলে জানাবেন, update করে দেব।</p>
-<p style="margin-top:8px">© 2026 TechUnlock • Made in Bangladesh</p></div></footer><nav class="bottom-nav"><a href="/#home" data-nav="home" class="active"><span class="ic"><img src="/assets/illustrations/icon-home.svg" alt=""></span>Home</a><a href="/#categories" data-nav="categories" class=""><span class="ic"><img src="/assets/illustrations/icon-grid.svg" alt=""></span>Categories</a><a href="/#saved" data-nav="saved" class=""><span class="ic"><img src="/assets/illustrations/icon-bookmark.svg" alt=""></span>Saved</a><a href="/#search" data-nav="search" class=""><span class="ic"><img src="/assets/illustrations/icon-search.svg" alt=""></span>Search</a></nav><script src="/js/data.js"></script><script src="/js/app.js"></script></body></html>
+<p style="margin-top:8px">© 2026 TechUnlock • Made in Bangladesh</p></div></footer><nav class="bottom-nav"><a href="/#home" data-nav="home" class="active"><span class="ic"><img src="/assets/illustrations/icon-home.svg" alt=""></span>Home</a><a href="/#categories" data-nav="categories" class=""><span class="ic"><img src="/assets/illustrations/icon-grid.svg" alt=""></span>Categories</a><a href="/#saved" data-nav="saved" class=""><span class="ic"><img src="/assets/illustrations/icon-bookmark.svg" alt=""></span>Saved</a><a href="/#search" data-nav="search" class=""><span class="ic"><img src="/assets/illustrations/icon-search.svg" alt=""></span>Search</a><a href="/#profile" data-nav="profile" class=""><span class="ic"><img src="/assets/illustrations/icon-profile.svg" alt=""></span>Profile</a></nav><script src="/js/data.js"></script><script src="/js/config.js"></script><script src="/js/app.js"></script><script src="/js/community.js"></script></body></html>

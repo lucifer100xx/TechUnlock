@@ -23,4 +23,9 @@ Pages: Home / Categories / Saved / Search / Article — mobile-first.
 2. `python3 tools/build.py` চালান
 3. Deploy করুন (Vercel)
 
+## Community (profile / points)
+- Supabase tables `techunlock_*` (schema: `tools/community.sql`), RLS public read / own write
+- Points: post approved +50, like received +2, comment +1 (ledger: `techunlock_points_ledger`, payout-ready)
+- Admin review: `#admin` (profile.is_admin=true হলে)
+
 © 2026 TechUnlock
