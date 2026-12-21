@@ -6,9 +6,9 @@ Free tools, tech tricks আর free resources — Bangla-English mix-এ, বা
 প্রতিটা resource যাচাই করা সত্যিই free (official free tier / open source / legit free course)।
 
 ## Design
-Neo-brutalist comic style: cream `#FFF5E3`, orange `#FF5900`, black `#101010`,
-thick outlines, hard-offset shadows, sticker badges, Archivo Black display type.
-Pages: Home / Categories / Saved / Search / Article — reference-matched mobile-first.
+Design D green-red fresh style: white background, deep green `#006A4E` primary,
+red `#F42A41` accents, rounded cards, soft shadows, Bangla-English mix.
+Pages: Home / Categories / Saved / Search / Article — mobile-first.
 
 ## Structure
 - `index.html` — Home / Categories / Saved / Search (SPA views, generated)

@@ -35,7 +35,7 @@ def head(title,desc,url,og_type="website",extra=""):
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/assets/icon-512.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ff5900">
+<meta name="theme-color" content="#006a4e">
 <link rel="icon" href="/assets/icon-192.png"><link rel="apple-touch-icon" href="/assets/icon-192.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/css/style.css">{extra}
@@ -45,17 +45,17 @@ def header():
     return f'''<header><div class="wrap">
 <div class="masthead head-home">
 <a href="/#home" class="logo-lock" aria-label="TechUnlock home"><img src="{ILL}/logo-padlock.svg" alt="TechUnlock"></a>
-<div class="logo-stack"><a href="/#home"><span class="t">Tech</span><span class="u">Unlock</span></a>
-<div class="logo-sub"><u>Free</u> Tools • Tech Tricks</div></div>
+<div class="logo-stack"><a href="/#home"><span class="t">Tech</span> <span class="u">Unlock</span></a>
+<div class="logo-sub">Free Tools <i>•</i> Tech Tricks</div></div>
 <div class="head-actions">
-<button class="icon-btn" id="bellBtn" aria-label="Notifications"><img src="{ILL}/icon-bell.svg" alt=""><span class="dot"></span></button>
+<button class="icon-btn" id="bellBtn" aria-label="Notifications"><img src="{ILL}/icon-bell.svg" alt=""><span class="dot">3</span></button>
 <a class="icon-btn profile" href="/#saved" aria-label="Saved tricks"><img src="{ILL}/icon-profile.svg" alt=""></a>
 </div></div>
 <div class="masthead inner head-inner">
 <a href="/#home" class="logo-lock" aria-label="TechUnlock home"><img src="{ILL}/logo-padlock.svg" alt=""></a>
-<a href="/#home" class="logo-line"><span class="ul">Tech</span><span class="o">Unlock</span></a>
+<a href="/#home" class="logo-line"><span class="ul">Tech</span> <span class="o">Unlock</span></a>
 <div class="head-actions">
-<button class="icon-btn" id="bellBtn2" aria-label="Notifications"><img src="{ILL}/icon-bell.svg" alt=""><span class="dot"></span></button>
+<button class="icon-btn" id="bellBtn2" aria-label="Notifications"><img src="{ILL}/icon-bell.svg" alt=""><span class="dot">3</span></button>
 </div></div>
 </div></header>'''
 
@@ -84,19 +84,24 @@ index += header() + f'''<main class="wrap">
 <div class="install" id="installBar">TechUnlock app হিসেবে install করুন — offline-ও চলবে!<button class="btn orange" id="installBtn">Install</button></div>
 
 <section class="view" id="view-home">
-{searchbar("homeSearch","Search tricks, tools, guides...","filterBtn")}
+<div class="greeting"><h2>আসসালামু আলাইকুম! 👋</h2><p>আজ কোন ফ্রি টুলসটা শিখবে?</p></div>
+{searchbar("homeSearch","Search tools, tricks...","filterBtn")}
 <div class="pills" id="catPills"></div>
 <div class="featured">
 <img class="feat-art" src="{ILL}/featured-toolbox.svg" alt="">
 <span class="starburst"><span>100%<br><b>FREE</b></span></span>
-<div class="feat-tag">Featured Resource ✦</div>
-<h1>{len(posts)}+ Free Tools &amp; Tricks <u>You Can Use</u> Right Now</h1>
-<p>Boost work, study &amp; creativity — no paywall, no catch.</p>
-<a class="btn" href="#categories">Explore Now <span class="arr">→</span></a>
+<div class="feat-tag">✦ ফ্রি টুলস কালেকশন</div>
+<h1>Free Tools You Can Use <u>Right Now</u></h1>
+<p>No cost. No hassle. শুধু কাজের টুলস — প্রতিদিন আপডেট!</p>
+<a class="btn" href="#categories">Explore <span class="arr">→</span></a>
+<div class="feat-foot"><span class="tools-ic"><span>✦</span><span>N</span><span>▣</span></span><span>{len(posts)}+ Tools</span><span class="sep"></span><span>Updated Daily</span></div>
 </div>
-<div class="sec-head"><h2><span class="u-orange">Trending</span> Tricks</h2><a class="see-all" href="#categories">See All →</a></div>
+<div class="sec-head"><h2>Trending Now <span class="u-orange">ট্রেন্ডিং</span></h2><a class="see-all" href="#categories">See All →</a></div>
 <div class="grid" id="homeGrid"></div>
-<div class="sec-head"><h2><span class="u-orange">Latest</span> Posts</h2></div>
+<div class="alert-banner"><span class="ab-ic"><img src="{ILL}/icon-bell.svg" alt=""></span>
+<div><b>Daily Free Tool Alert পেতে চাও?</b><span>নতুন টুলস সবার আগে পাও — একদম ফ্রি!</span></div>
+<a class="join" href="#categories">Join Free</a></div>
+<div class="sec-head"><h2>Latest <span class="u-orange">নতুন পোস্ট</span></h2></div>
 <div class="grid" id="latestGrid"></div>
 </section>
 
@@ -106,7 +111,7 @@ index += header() + f'''<main class="wrap">
 <h1 class="page-title"><span class="shadow-o">Categories</span></h1>
 <p class="page-sub">Pick a topic. <u>Learn faster.</u> Do more.</p>
 </div>
-{searchbar("catSearch","Search tricks, tools, guides...","filterBtn2","orange")}
+{searchbar("catSearch","Search tools, tricks...","filterBtn2","orange")}
 <div class="cat-grid" id="catGrid"></div>
 <div class="sec-head"><h2><img class="flame" src="{ILL}/icon-flame.svg" alt=""><span class="u-orange">Trending</span></h2><a class="see-all" href="#search">See All →</a></div>
 <div class="trend" id="trendList"></div>
@@ -130,7 +135,7 @@ index += header() + f'''<main class="wrap">
 <h1 class="page-title">Search<br><span class="o">Tricks</span></h1>
 <p class="page-sub">যেমন: pdf, AI, storage, কোর্স — Bangla বা English, দুটোই চলবে।</p>
 </div>
-{searchbar("searchInput","Search tricks, tools, guides...","filterBtn4","orange")}
+{searchbar("searchInput","Search tools, tricks...","filterBtn4","orange")}
 <div class="pills" id="searchPills"></div>
 <div class="grid" id="searchGrid"></div>
 </section>
@@ -164,7 +169,7 @@ for p in posts:
     page=page.replace('data-view="home"','data-view="article"')
     page+=f'''<header><div class="wrap"><div class="art-head">
 <a class="circle-btn" href="/" aria-label="Back to home"><img src="{ILL}/icon-arrow-left.svg" alt=""></a>
-<a class="art-logo" href="/">Tech<span class="lock-inline"><img src="{ILL}/logo-padlock.svg" alt=""></span>nlock</a>
+<a class="art-logo" href="/"><span style="color:var(--green)">Tech</span> Unlock</a>
 <button class="circle-btn" data-save="{p['slug']}" aria-label="Save trick"><img src="{ILL}/icon-bookmark.svg" alt=""></button>
 <button class="circle-btn" id="shareBtn" aria-label="Share"><img src="{ILL}/icon-share.svg" alt=""></button>
 </div></div></header><main class="wrap">
@@ -175,7 +180,7 @@ for p in posts:
 <span class="meta-pill">21 Dec 2026</span>
 <span class="meta-pill"><img src="{ILL}/icon-clock.svg" alt="">{p['read']} min read</span></div>
 <div class="post-hero"><img src="{ILL}/hero-{'wide' if p['cat']=='AI Tricks' else cat_slug[p['cat']]}.svg" alt="{html.escape(p['cat'])} illustration">
-<span class="hero-tag">100% Free • Verified resource</span></div>
+<span class="hero-tag">100% Free • যাচাই করা resource</span></div>
 <article class="article"><p>{html.escape(p['intro'])}</p>
 <div class="tip"><span class="tip-label">★ PRO TIP</span><img class="bulb" src="{ILL}/icon-bulb.svg" alt="">{html.escape(p['tip'])}</div>
 <h2>কীভাবে করবেন — Step by Step</h2><ol class="steps">{steps}</ol>
@@ -194,7 +199,7 @@ for i,u in enumerate(urls):
 sm+="</urlset>\n"; open(f"{ROOT}/sitemap.xml","w").write(sm)
 open(f"{ROOT}/robots.txt","w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
 manifest={"name":"TechUnlock — Free Tools & Tech Tricks","short_name":"TechUnlock","lang":"bn",
- "start_url":"/","scope":"/","display":"standalone","background_color":"#fff5e3","theme_color":"#ff5900",
+ "start_url":"/","scope":"/","display":"standalone","background_color":"#ffffff","theme_color":"#006a4e",
  "description":"Free tools, tech tricks and free resources — সব যাচাই করা free।",
  "icons":[{"src":"/assets/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
           {"src":"/assets/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}],
@@ -206,7 +211,7 @@ if os.path.isdir(ill_dir):
     ill_files=[f"/assets/illustrations/{f}" for f in sorted(os.listdir(ill_dir)) if f.endswith(".svg")]
 precache=["/","/index.html","/css/style.css","/js/data.js","/js/app.js","/manifest.webmanifest",
           "/assets/icon-192.png","/assets/icon-512.png"]+ill_files+[f"/post/{p['slug']}/" for p in posts]
-sw=f'''const CACHE="techunlock-v2";
+sw=f'''const CACHE="techunlock-v3-green";
 const ASSETS={json.dumps(precache)};
 self.addEventListener("install",e=>{{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))}});
 self.addEventListener("activate",e=>{{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))}});
@@ -223,9 +228,9 @@ Free tools, tech tricks আর free resources — Bangla-English mix-এ, বা
 প্রতিটা resource যাচাই করা সত্যিই free (official free tier / open source / legit free course)।
 
 ## Design
-Neo-brutalist comic style: cream `#FFF5E3`, orange `#FF5900`, black `#101010`,
-thick outlines, hard-offset shadows, sticker badges, Archivo Black display type.
-Pages: Home / Categories / Saved / Search / Article — reference-matched mobile-first.
+Design D green-red fresh style: white background, deep green `#006A4E` primary,
+red `#F42A41` accents, rounded cards, soft shadows, Bangla-English mix.
+Pages: Home / Categories / Saved / Search / Article — mobile-first.
 
 ## Structure
 - `index.html` — Home / Categories / Saved / Search (SPA views, generated)
@@ -245,11 +250,12 @@ Pages: Home / Categories / Saved / Search / Article — reference-matched mobile
 from PIL import Image, ImageDraw
 os.makedirs(f"{ROOT}/assets",exist_ok=True)
 for size in (192,512):
-    img=Image.new("RGB",(size,size),(255,89,0)); d=ImageDraw.Draw(img); s=size/512
-    d.rounded_rectangle([26*s,26*s,486*s,486*s],radius=90*s,outline=(16,16,16),width=int(16*s))
-    d.arc([156*s,86*s,356*s,286*s],start=180,end=360,fill=(16,16,16),width=int(38*s))
-    d.rounded_rectangle([116*s,216*s,396*s,436*s],radius=36*s,fill=(255,245,227),outline=(16,16,16),width=int(16*s))
-    d.ellipse([226*s,286*s,286*s,346*s],fill=(16,16,16))
-    d.rectangle([246*s,326*s,266*s,376*s],fill=(16,16,16))
+    img=Image.new("RGB",(size,size),(0,106,78)); d=ImageDraw.Draw(img); s=size/512
+    d.pieslice([330*s,-140*s,650*s,180*s],start=0,end=360,fill=(0,179,107))
+    d.polygon([(0,420*s),(512*s,380*s),(512*s,512*s),(0,512*s)],fill=(244,42,65))
+    d.arc([156*s,86*s,356*s,286*s],start=180,end=360,fill=(255,255,255),width=int(38*s))
+    d.rounded_rectangle([116*s,216*s,396*s,436*s],radius=36*s,fill=(255,255,255))
+    d.ellipse([226*s,286*s,286*s,346*s],fill=(0,106,78))
+    d.rectangle([246*s,326*s,266*s,376*s],fill=(0,106,78))
     img.save(f"{ROOT}/assets/icon-{size}.png")
 print("posts",len(posts),"cats",[(c['name'],c['count']) for c in cats],"ill",len(ill_files))

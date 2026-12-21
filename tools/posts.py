@@ -159,10 +159,10 @@ POSTS = [
  "ElevenLabs pricing দেখুন","https://elevenlabs.io/pricing","elevenlabs voice ai voiceover text to speech ফ্রি ভয়েস"),
 ]
 CATEGORIES = [
- ("Free Tools","🧰","#ff5a00","প্রতিদিনের কাজের free tool"),
+ ("Free Tools","🧰","#00965e","প্রতিদিনের কাজের free tool"),
  ("AI Tricks","✨","#7d2ae8","AI দিয়ে সময় বাঁচান"),
  ("Android Tricks","🤖","#0a7d4f","Phone-এর লুকানো সুবিধা"),
- ("PC Tricks","💻","#111","Windows-কে করুন দ্রুত"),
- ("Free Courses","🎓","#1a73e8","Free-তে skill শিখুন"),
+ ("PC Tricks","💻","#1565c0","Windows-কে করুন দ্রুত"),
+ ("Free Courses","🎓","#00897b","Free-তে skill শিখুন"),
  ("Internet Tricks","🌐","#e5322d","Internet-এর স্মার্ট ব্যবহার"),
 ]

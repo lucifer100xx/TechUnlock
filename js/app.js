@@ -16,14 +16,12 @@ function card(p,variant){
  return '<article class="card">'+(savedCard?'<span class="free-sticker">FREE</span>':'')
  +'<a class="thumb" href="/post/'+p.slug+'/" aria-label="'+esc(p.title)+'"><img src="'+thumb(p)+'" alt="" loading="lazy">'
  +'<span class="cat-tag" style="background:'+catColor[p.cat]+'">'+esc(p.cat)+'</span></a>'
- +'<div class="card-body"><a href="/post/'+p.slug+'/"><h3>'+esc(p.title)+'</h3></a>'
+ +'<div class="card-body"><div class="meta"><span class="badge" style="background:'+catColor[p.cat]+'1f;color:'+catColor[p.cat]+'">'+esc(p.cat)+'</span></div>'
+ +'<a href="/post/'+p.slug+'/"><h3>'+esc(p.title)+'</h3></a>'
  +(savedCard?'<p class="ex">'+esc(p.ex)+'</p>':'')
- +'<div class="meta">'
- +(savedCard
-   ?'<span class="badge soft">'+esc(p.cat)+'</span><span class="read"><img src="/assets/illustrations/icon-clock.svg" alt="">'+p.read+' min read</span>'
-   :'<span class="badge" style="background:'+catColor[p.cat]+'"><img src="/assets/illustrations/icon-clock.svg" alt="" style="width:13px;height:13px;filter:invert(1)">'+esc(p.cat)+'</span><span class="read"><img src="/assets/illustrations/icon-clock.svg" alt="">'+p.read+' min read</span>')
+ +'<div class="card-foot"><span class="read"><img src="/assets/illustrations/icon-clock.svg" alt="">'+p.read+' min read</span>'
+ +(savedCard?'<span class="card-date">'+fmtDate(p.date)+' • '+esc(p.cat)+'</span>':'')
  +'</div>'
- +(savedCard?'<div class="card-date">'+fmtDate(p.date)+' • '+esc(p.cat)+'</div>':'')
  +'</div>'+saveBtn(p)+'</article>';
 }
 function render(el,list,emptyMsg,variant){
@@ -102,7 +100,7 @@ function renderCategories(){
   return '<a href="/post/'+p.slug+'/"><span class="n">'+(i+1)+'</span>'
   +'<span class="tthumb"><img src="'+thumb(p)+'" alt="" loading="lazy"></span>'
   +'<span class="tt"><b>'+esc(p.title)+'</b><span class="tm">'
-  +'<span class="badge" style="background:'+catColor[p.cat]+'">'+esc(p.cat)+'</span>'
+  +'<span class="badge" style="background:'+catColor[p.cat]+'1f;color:'+catColor[p.cat]+'">'+esc(p.cat)+'</span>'
   +'<span class="when">'+fmtDate(p.date)+' • '+p.read+' min read</span></span></span>'
   +'<span style="font-weight:900">•••</span></a>';
  }).join("");

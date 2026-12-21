@@ -5,8 +5,8 @@
  "start_url": "/",
  "scope": "/",
  "display": "standalone",
- "background_color": "#fff5e3",
- "theme_color": "#ff5900",
+ "background_color": "#ffffff",
+ "theme_color": "#006a4e",
  "description": "Free tools, tech tricks and free resources — সব যাচাই করা free।",
  "icons": [
   {
