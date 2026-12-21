@@ -1,0 +1,35 @@
+{
+ "name": "TechUnlock — Free Tools & Tech Tricks",
+ "short_name": "TechUnlock",
+ "lang": "bn",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#fff6e9",
+ "theme_color": "#ff5a00",
+ "description": "Free tools, tech tricks and free resources — সব যাচাই করা free।",
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Categories",
+   "url": "/#categories"
+  },
+  {
+   "name": "Saved",
+   "url": "/#saved"
+  }
+ ]
+}
